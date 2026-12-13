@@ -11,7 +11,7 @@ export const hotelInfo = {
   phone2Link: 'tel:+989392056082',
   instagram: '@baghesarhang',
   instagramUrl: 'https://www.instagram.com/baghesarhang',
-  website: 'https://baghsarhang.ir',
+  website: 'https://baghesarhang.ir',
   email: 'info@baghsarhang.ir',
   address: 'مازندران، بابل، بابل کنار، روستای درونکلا شرقی، ابتدای مسیر ورودی پارک جنگلی بزچفت',
   addressShort: 'بابل، بابل‌کنار، ابتدای جنگل بزچفت',
