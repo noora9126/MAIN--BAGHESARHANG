@@ -44,7 +44,7 @@ export default function RoomDetailPage() {
   if (!room) {
     return (
       <div className="pt-32 pb-20 text-center">
-        <SEO title="اتاق یافت نشد" />
+        <SEO title="اتاق یافت نشد" noIndex />
         <p className="text-forest-600 mb-4">اتاق مورد نظر یافت نشد.</p>
         <Link to="/rooms" className="btn-primary">بازگشت به اتاق‌ها</Link>
       </div>
