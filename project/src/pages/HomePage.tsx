@@ -8,7 +8,7 @@ import GalleryPreview from '../components/home/GalleryPreview';
 import MagazinePreview from '../components/home/MagazinePreview';
 import FaqSection from '../components/home/FaqSection';
 import FinalCta from '../components/home/FinalCta';
-import SEO, { buildHotelSchema } from '../components/SEO';
+import SEO from '../components/SEO';
 
 export default function HomePage() {
   return (
@@ -18,7 +18,6 @@ export default function HomePage() {
         description="هتل باغ سرهنگ در بابل‌کنار مازندران، نزدیک پارک جنگلی بزچفت. اتاق‌ها، امکانات، موقعیت مکانی و شرایط اقامت را ببینید و برای رزرو آنلاین اقدام کنید."
         canonical="/"
         ogImage="/images/hotel/eghamat-14.jpg"
-        schema={buildHotelSchema()}
       />
       <HeroSection />
       <StatsSection />
