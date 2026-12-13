@@ -5,6 +5,7 @@ import {
   CheckCircle2, CreditCard, Loader2, ArrowRight, Phone, MapPin, UserPlus, Baby, BadgeCheck, LogIn,
 } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
+import SEO from '../components/SEO';
 import JalaliDatePicker, { type BlockedStatus } from '../components/JalaliDatePicker';
 import { hotelInfo } from '../data/hotel';
 import { rooms as staticRooms } from '../data/rooms';
@@ -107,6 +108,12 @@ export default function ReservationPage() {
   if (isInitializing) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background pt-20" dir="rtl">
+        <SEO
+          title="رزرو آنلاین اتاق هتل باغ سرهنگ بابل"
+          description="برای مشاهده ظرفیت و ثبت درخواست اقامت در هتل باغ سرهنگ بابل‌کنار، نوع اتاق و تاریخ سفر را انتخاب کنید. ورود به حساب کاربری برای تکمیل رزرو لازم است."
+          canonical="/reserve"
+          ogImage="/images/hotel/eghamat-14.jpg"
+        />
         <div className="flex flex-col items-center gap-4 text-forest-600">
           <Loader2 className="h-10 w-10 animate-spin text-forest-600" />
           <p className="text-sm text-forest-500">در حال بارگذاری...</p>
@@ -118,6 +125,12 @@ export default function ReservationPage() {
   if (!customer) {
     return (
       <div className="pt-20 min-h-screen flex items-center justify-center section-padding" dir="rtl">
+        <SEO
+          title="رزرو آنلاین اتاق هتل باغ سرهنگ بابل"
+          description="برای مشاهده ظرفیت و ثبت درخواست اقامت در هتل باغ سرهنگ بابل‌کنار، نوع اتاق و تاریخ سفر را انتخاب کنید. ورود به حساب کاربری برای تکمیل رزرو لازم است."
+          canonical="/reserve"
+          ogImage="/images/hotel/eghamat-14.jpg"
+        />
         <div className="container-x max-w-md">
           <div className="rounded-2xl bg-white p-8 shadow-xl text-center">
             <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-forest-100">
@@ -435,6 +448,12 @@ export default function ReservationPage() {
 
   return (
     <div className="pt-20">
+      <SEO
+          title="رزرو آنلاین اتاق هتل باغ سرهنگ بابل"
+          description="برای مشاهده ظرفیت و ثبت درخواست اقامت در هتل باغ سرهنگ بابل‌کنار، نوع اتاق و تاریخ سفر را انتخاب کنید. ورود به حساب کاربری برای تکمیل رزرو لازم است."
+          canonical="/reserve"
+          ogImage="/images/hotel/eghamat-14.jpg"
+        />
       {/* Header */}
       <section className="relative py-14 sm:py-16 overflow-hidden">
         <div className="absolute inset-0">
