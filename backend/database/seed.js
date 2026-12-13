@@ -4,20 +4,20 @@ const bcrypt = require("bcryptjs");
 const { query, pool } = require("../src/config/db");
 require("dotenv").config();
 
-const username = process.env.ADMIN_USERNAME || "amiraliriazi_hotel_manager";
-const password = process.env.ADMIN_PASSWORD || "V7!qR2#Lm9@Xz4$Np8";
+const username = process.env.ADMIN_USERNAME;
+const password = process.env.ADMIN_PASSWORD;
 const name = process.env.ADMIN_NAME || "مدیر هتل";
-const email = process.env.ADMIN_EMAIL || "admin@baghsarhang.ir";
+const email = process.env.ADMIN_EMAIL || "admin@baghesarhang.ir";
 
-const SUPER_ADMIN_USERNAME = "root_baghesar_admin";
-const SUPER_ADMIN_PASSWORD = "Xp!9#wKq2$mZ7@nR4&jT6^bL8";
+const SUPER_ADMIN_USERNAME = process.env.SUPER_ADMIN_USERNAME;
+const SUPER_ADMIN_PASSWORD = process.env.SUPER_ADMIN_PASSWORD;
 const SUPER_ADMIN_NAME = "مدیر ارشد سیستم";
-const SUPER_ADMIN_EMAIL = "superadmin@baghsarhang.ir";
+const SUPER_ADMIN_EMAIL = process.env.SUPER_ADMIN_EMAIL || "superadmin@baghesarhang.ir";
 
-const RECEPTIONIST_USERNAME = "reception_baghesar_01";
-const RECEPTIONIST_PASSWORD = "Qw5$rT8#yU2@iO6!pA3";
+const RECEPTIONIST_USERNAME = process.env.RECEPTIONIST_USERNAME;
+const RECEPTIONIST_PASSWORD = process.env.RECEPTIONIST_PASSWORD;
 const RECEPTIONIST_NAME = "پذیرش هتل";
-const RECEPTIONIST_EMAIL = "reception@baghsarhang.ir";
+const RECEPTIONIST_EMAIL = process.env.RECEPTIONIST_EMAIL || "reception@baghesarhang.ir";
 
 const DEFAULT_SETTINGS = {
   hotel_phone: "09112106640",
@@ -72,6 +72,12 @@ async function ensureUser(usr, pwd, nm, em, role) {
 }
 
 async function run() {
+  const required = { ADMIN_USERNAME: username, ADMIN_PASSWORD: password, SUPER_ADMIN_USERNAME, SUPER_ADMIN_PASSWORD, RECEPTIONIST_USERNAME, RECEPTIONIST_PASSWORD };
+  const missing = Object.entries(required).filter(([, value]) => !value).map(([key]) => key);
+  if (missing.length) {
+    throw new Error(`متغیرهای ضروری Seed تنظیم نشده‌اند: ${missing.join(", ")}`);
+  }
+
   // ── ادمین پیش‌فرض (HOSTEL_ADMIN) ──
   const hostHash = await bcrypt.hash(password, 10);
   const existing = await query(`SELECT id FROM admin_users WHERE username = ?`, [username]);
