@@ -66,7 +66,7 @@ export default function RoomDetailPage() {
         description={`${room.name} هتل باغ سرهنگ بابل - ظرفیت ${room.capacity} نفر، ${room.area ?? ''}. ${room.description ?? ''}`}
         canonical={`/rooms/${room.slug}`}
         ogImage={roomImages[0] || '/images/hotel/eghamat-05.jpg'}
-        schema={buildRoomSchema({ ...room, description: room.description ?? '', price: room.pricePerNight ?? 0, area: room.area ?? '', images: room.images ?? [], slug: room.slug ?? '' })}
+        schema={buildRoomSchema({ ...room, description: room.description ?? '', images: room.images ?? [], slug: room.slug ?? '' })}
       />
       {/* Breadcrumb */}
       <div className="container-x px-4 sm:px-6 lg:px-8 py-4">
