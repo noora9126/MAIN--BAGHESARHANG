@@ -10,7 +10,7 @@ interface SEOProps {
 }
 
 const SITE_NAME = 'هتل باغ سرهنگ بابل';
-const DEFAULT_IMAGE = '/og-image.jpg';
+const DEFAULT_IMAGE = '/images/hotel/eghamat-14.jpg';
 const SITE_URL = 'https://baghesarhang.ir';
 
 export default function SEO({
@@ -21,8 +21,12 @@ export default function SEO({
   ogType = 'website',
   schema,
 }: SEOProps) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
-  const fullUrl = canonical ? `${SITE_URL}${canonical}` : SITE_URL;
+  const fullTitle = title
+    ? title.includes('هتل باغ سرهنگ')
+      ? title
+      : `${title} | ${SITE_NAME}`
+    : SITE_NAME;
+  const fullUrl = canonical ? new URL(canonical, `${SITE_URL}/`).toString() : `${SITE_URL}/`;
   const imageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
 
   return (
@@ -63,7 +67,6 @@ export function buildHotelSchema() {
       'هتلی اقتصادی در دل فضای جنگلی بابل با تمرکز بر تمیزی، رفتار خوب و موقعیت مکانی عالی',
     url: SITE_URL,
     telephone: '+989112106640',
-    email: 'info@baghsarhang.ir',
     address: {
       '@type': 'PostalAddress',
       streetAddress:
@@ -88,7 +91,7 @@ export function buildHotelSchema() {
       name,
       value: true,
     })),
-    image: `${SITE_URL}/og-image.jpg`,
+    image: `${SITE_URL}/images/hotel/eghamat-14.jpg`,
     sameAs: ['https://www.instagram.com/baghesarhang'],
   };
 }
@@ -96,30 +99,27 @@ export function buildHotelSchema() {
 export function buildRoomSchema(room: {
   name: string;
   description: string;
-  price: number;
   capacity: number;
-  area: string;
   images: string[];
   slug: string;
 }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'HotelRoom',
     name: `${room.name} - هتل باغ سرهنگ بابل`,
     description: room.description,
     image: room.images.map((img) =>
       img.startsWith('http') ? img : `${SITE_URL}${img}`
     ),
-    brand: {
+    url: `${SITE_URL}/rooms/${room.slug}`,
+    occupancy: {
+      '@type': 'QuantitativeValue',
+      maxValue: room.capacity,
+    },
+    containedInPlace: {
       '@type': 'Hotel',
       name: 'هتل باغ سرهنگ بابل',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: room.price,
-      priceCurrency: 'IRR',
-      availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/rooms/${room.slug}`,
+      url: SITE_URL,
     },
   };
 }
@@ -136,7 +136,6 @@ export function buildArticleSchema(article: {
     '@type': 'Article',
     headline: article.title,
     description: article.excerpt,
-    datePublished: article.date,
     author: {
       '@type': 'Organization',
       name: 'هتل باغ سرهنگ بابل',
