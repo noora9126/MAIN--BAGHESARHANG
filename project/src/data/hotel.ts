@@ -2,7 +2,6 @@ export const hotelInfo = {
   name: 'هتل باغ سرهنگ بابل',
   nameEn: 'Baghsarhang Hotel Babol',
   stars: 1,
-  established: 1395,
   rooms: 9,
   floors: 3,
   phone: '09112106640',
@@ -18,7 +17,7 @@ export const hotelInfo = {
   checkIn: '14:00',
   checkOut: '12:00',
   description:
-    'هتل باغ سرهنگ بابل اقامتگاهی اقتصادی و دلپذیر در دل فضایی جنگلی و خوش آب و هوا است که در سال ۱۳۹۵ افتتاح شده است. این هتل سه طبقه با اتاق‌های متنوع، در تمامی ایام سال از گردشگران بابل پذیرایی می‌کند.',
+    'هتل باغ سرهنگ بابل اقامتگاهی در بابل‌کنار مازندران و ابتدای مسیر ورودی پارک جنگلی بزچفت است. این هتل سه طبقه با ۹ اتاق، گزینه‌ای برای مسافرانی است که قصد اقامت در محدوده بابل‌کنار را دارند.',
   strengths: ['تمیزی', 'موقعیت مکانی', 'رفتار خوب پرسنل', 'قیمت مناسب'],
   mapEmbed:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1994.0!2d52.7!3d36.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2zMzbCsDA5JzAwLjAiTiA1MsKwNDInMDAuMCJF!5e0!3m2!1sfa!2sir!4v1700000000000',
@@ -26,10 +25,10 @@ export const hotelInfo = {
 };
 
 export const stats = [
-  { label: 'اتاق فعال', value: 9, suffix: '' },
-  { label: 'رضایت مهمانان', value: 83, suffix: '%' },
-  { label: 'سال تجربه', value: 9, suffix: '' },
-  { label: 'نظر مثبت', value: 29, suffix: '+' },
+  { label: 'اتاق اقامتی', value: 9, suffix: '' },
+  { label: 'طبقه', value: 3, suffix: '' },
+  { label: 'رده هتل', value: 1, suffix: ' ستاره' },
+  { label: 'پذیرش', value: 24, suffix: ' ساعته' },
 ];
 
 export const whyChooseUs = [
