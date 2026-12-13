@@ -28,7 +28,7 @@ export default function ArticleDetailPage() {
   if (!article) {
     return (
       <div className="pt-32 pb-20 text-center">
-        <SEO title="مقاله یافت نشد" />
+        <SEO title="مقاله یافت نشد" noIndex />
         <p className="text-forest-600 mb-4">مقاله مورد نظر یافت نشد.</p>
         <Link to="/magazine" className="btn-primary">بازگشت به مجله</Link>
       </div>
