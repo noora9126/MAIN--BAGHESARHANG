@@ -9,7 +9,7 @@ const DEFAULT_SETTINGS = {
   hotel_phone: "09112106640",
   hotel_phone2: "09392056082",
   hotel_email: "info@baghsarhang.ir",
-  hotel_address: "بابل، بلوار امام رضا، هتل باغ سرهنگ",
+  hotel_address: "مازندران، بابل، بابل‌کنار، روستای درونکلا شرقی، ابتدای مسیر ورودی پارک جنگلی بزچفت",
   hotel_about: "",
   check_in_time: "14:00",
   check_out_time: "12:00",
