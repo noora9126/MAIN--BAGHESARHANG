@@ -72,16 +72,10 @@ export function buildHotelSchema() {
       addressRegion: 'مازندران',
       addressCountry: 'IR',
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '36.15',
-      longitude: '52.7',
-    },
-    starRating: { '@type': 'Rating', ratingValue: '1' },
     checkinTime: '14:00',
     checkoutTime: '12:00',
-    numberOfRooms: '9',
-    amenities: [
+    numberOfRooms: 9,
+    amenityFeature: [
       'پارکینگ',
       'رستوران',
       'لابی',
@@ -89,8 +83,11 @@ export function buildHotelSchema() {
       'چایخانه سنتی',
       'لاندری',
       'صبحانه',
-    ],
-    priceRange: '$$',
+    ].map((name) => ({
+      '@type': 'LocationFeatureSpecification',
+      name,
+      value: true,
+    })),
     image: `${SITE_URL}/og-image.jpg`,
     sameAs: ['https://www.instagram.com/baghesarhang'],
   };
