@@ -9,4 +9,4 @@ Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /payment/result
 
-Sitemap: https://baghsarhang.ir/sitemap.xml
+Sitemap: https://baghesarhang.ir/sitemap.xml
