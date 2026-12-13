@@ -45,3 +45,10 @@ jobs:
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: npm run prerender
+      - name: Upload deployable frontend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: baghesarhang-frontend
+          path: project/dist/
+          if-no-files-found: error
+          retention-days: 14
