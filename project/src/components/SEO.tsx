@@ -11,7 +11,7 @@ interface SEOProps {
 
 const SITE_NAME = 'هتل باغ سرهنگ بابل';
 const DEFAULT_IMAGE = '/og-image.jpg';
-const SITE_URL = 'https://baghsarhang.ir';
+const SITE_URL = 'https://baghesarhang.ir';
 
 export default function SEO({
   title,
