@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Home, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
+import SEO from '../components/SEO';
 import { galleryImages, galleryCategories } from '../data/gallery';
 
 export default function GalleryPage() {
@@ -24,6 +25,12 @@ export default function GalleryPage() {
 
   return (
     <div className="pt-20">
+      <SEO
+        title="گالری تصاویر هتل باغ سرهنگ بابل"
+        description="تصاویر اتاق‌ها، فضای داخلی و محوطه هتل باغ سرهنگ در بابل‌کنار مازندران؛ پیش از انتخاب اتاق، فضای اقامت را در گالری ببینید."
+        canonical="/gallery"
+        ogImage="/images/hotel/eghamat-14.jpg"
+      />
       {/* Header */}
       <section className="relative py-16 sm:py-20 overflow-hidden">
         <div className="absolute inset-0">
