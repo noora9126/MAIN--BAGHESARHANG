@@ -1,0 +1,38 @@
+name: Project build
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "project/**"
+      - ".github/workflows/project-build.yml"
+  pull_request:
+    paths:
+      - "project/**"
+      - ".github/workflows/project-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: project/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Build production bundle
+        run: npm run build
