@@ -7,6 +7,7 @@ interface SEOProps {
   ogImage?: string;
   ogType?: string;
   schema?: object;
+  noIndex?: boolean;
 }
 
 const SITE_NAME = 'هتل باغ سرهنگ بابل';
@@ -20,6 +21,7 @@ export default function SEO({
   ogImage = DEFAULT_IMAGE,
   ogType = 'website',
   schema,
+  noIndex = false,
 }: SEOProps) {
   const fullTitle = title
     ? title.includes('هتل باغ سرهنگ')
@@ -33,6 +35,7 @@ export default function SEO({
     <Helmet>
       <title>{fullTitle}</title>
       {description && <meta name="description" content={description} />}
+      <meta name="robots" content={noIndex ? 'noindex, follow' : 'index, follow'} />
       <link rel="canonical" href={fullUrl} />
 
       {/* Open Graph */}
