@@ -2,11 +2,18 @@ import { Link } from 'react-router-dom';
 import { Home } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import ArticleCard from '../components/ArticleCard';
+import SEO from '../components/SEO';
 import { articles } from '../data/articles';
 
 export default function MagazinePage() {
   return (
     <div className="pt-20">
+      <SEO
+        title="مجله سفر و راهنمای گردشگری بابل و مازندران"
+        description="راهنماهای سفر به بابل و مازندران، آشنایی با جاذبه‌های طبیعی، غذاهای محلی و نکات انتخاب اقامتگاه؛ مطالب کاربردی از مجله هتل باغ سرهنگ."
+        canonical="/magazine"
+        ogImage="/images/articles/babol-guide.jpg"
+      />
       {/* Header */}
       <section className="relative py-16 sm:py-20 overflow-hidden">
         <div className="absolute inset-0">
