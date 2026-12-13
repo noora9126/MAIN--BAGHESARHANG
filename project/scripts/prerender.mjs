@@ -60,12 +60,12 @@ function renderWithChrome(url) {
       '--disable-gpu',
       '--disable-dev-shm-usage',
       '--hide-scrollbars',
-      '--virtual-time-budget=12000',
-      '--timeout=30000',
+      '--virtual-time-budget=5000',
+      '--timeout=10000',
       '--dump-dom',
       url,
     ],
-    { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 45000 }
+    { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 15000 }
   );
 
   if (result.error) throw result.error;
